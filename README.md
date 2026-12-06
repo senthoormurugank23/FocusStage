@@ -1,59 +1,57 @@
 # FocusStage
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+**Ambient Workspace & Task-Boxed Pomodoro Studio** — a zero-signup, 100% client-side focus studio built with Angular 21, SCSS, and the native Web Audio API.
 
-## Development server
+---
 
-To start a local development server, run:
+## Why FocusStage?
 
-```bash
-ng serve
-```
+Staying focused often means juggling three separate tabs: a Pomodoro timer, a to-do list, and a background noise stream. **FocusStage** brings all three into a single calm, keyboard-first workspace with instant `localStorage` persistence and zero backend dependencies.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Key Features
 
-## Code scaffolding
+- **Animated SVG Pomodoro Timer:** Focus (`25m`), Short Break (`5m`), and Long Break (`15m`) modes with auto-cycling, customizable durations (`1–120m`), live browser tab title sync, desktop notifications, and a gentle Web Audio completion chime.
+- **Procedural Ambient Sound Mixer:** Synthesizes **Brown Noise**, **Soft Rain**, **Cafe Hum**, and **Lo-Fi Drone** in real time using the Web Audio API (`AudioContext`, noise buffers, `BiquadFilterNode`, and LFO modulation) with per-channel volume sliders and smooth gain ramping.
+- **Task-Boxed Session Checklist:** Add tasks with estimated Pomodoro counts, pin an **Active Focus Task** directly beneath the timer ring, and automatically track completed Pomodoros per task.
+- **Curated Themes & Zen Mode:** Switch between **Midnight Studio**, **Warm Paper**, and **Forest Calm** themes, or press `Z` for distraction-free **Zen Mode**.
+- **Keyboard-First Workflow:**
+  - `Space` — Start / Pause timer
+  - `R` — Reset timer
+  - `1` / `2` / `3` — Switch Focus / Short Break / Long Break
+  - `M` — Mute / unmute ambient audio
+  - `Z` — Toggle Zen Mode
+  - `?` — Open Keyboard Shortcuts modal
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Tech Stack
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Framework:** Angular 21 (Standalone Components, Signals, `@angular/forms`)
+- **Styling:** SCSS + CSS Custom Properties (multi-theme design tokens)
+- **Browser APIs:** Web Audio API, `localStorage`, Notification API
 
-```bash
-ng generate --help
-```
+---
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Local Development
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Open `http://localhost:4200/` in your browser.
 
-For end-to-end (e2e) testing, run:
+## Production Static Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Static output is generated in `dist/focus-stage/browser`.
 
-## Additional Resources
+## Deployment
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Pre-configured for zero-config static hosting:
+- **Vercel:** Uses [vercel.json](vercel.json) (`dist/focus-stage/browser`).
+- **Netlify:** Uses [netlify.toml](netlify.toml).
+- **GitHub Pages:** Uses [.github/workflows/deploy.yml](.github/workflows/deploy.yml) on pushes to `main`.

@@ -39,6 +39,6 @@
 - [x] **Step 5.3:** Build an accessible Keyboard Shortcuts modal and refine focus rings, `aria-label`s, and micro-interactions.
 
 ### Phase 6: Static Build, Verification & Deployment
-- [ ] **Step 6.1:** Run `ng build` and verify zero TypeScript/template errors and clean bundle size.
-- [ ] **Step 6.2:** Test responsiveness across desktop, tablet, and mobile viewports, plus `localStorage` and Web Audio behavior.
-- [ ] **Step 6.3:** Add deployment configuration (Vercel / Netlify / GitHub Pages) and a portfolio-ready `README.md`.
+- [x] **Step 6.1:** Run `ng build` and verify zero TypeScript/template errors and clean bundle size.
+- [x] **Step 6.2:** Test responsiveness across desktop, tablet, and mobile viewports, plus `localStorage` and Web Audio behavior.
+- [x] **Step 6.3:** Add deployment configuration (Vercel / Netlify / GitHub Pages) and a portfolio-ready `README.md`.
