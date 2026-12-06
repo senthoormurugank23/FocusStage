@@ -77,6 +77,24 @@ export class App {
     if (key === 'm') {
       event.preventDefault();
       this.audioMixer.toggleMute();
+      return;
+    }
+
+    if (key === '1') {
+      event.preventDefault();
+      this.timerService.setMode('focus');
+      return;
+    }
+
+    if (key === '2') {
+      event.preventDefault();
+      this.timerService.setMode('shortBreak');
+      return;
+    }
+
+    if (key === '3') {
+      event.preventDefault();
+      this.timerService.setMode('longBreak');
     }
   }
 }

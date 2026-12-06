@@ -34,9 +34,9 @@
 - [x] **Step 4.3:** Display the currently pinned **"Active Focus Task"** directly beneath the main timer ring and auto-increment completed Pomodoros when a Focus session finishes.
 
 ### Phase 5: Zen Mode, Keyboard Shortcuts & UI/UX Polish
-- [ ] **Step 5.1:** Implement **Zen Mode** (`Z`) that smoothly hides sidebars and chrome, leaving only the timer ring and active task.
-- [ ] **Step 5.2:** Add global keyboard shortcuts (`Space` = Start/Pause, `R` = Reset, `M` = Mute audio, `Z` = Zen Mode, `?` = Shortcut Modal).
-- [ ] **Step 5.3:** Build an accessible Keyboard Shortcuts modal and refine focus rings, `aria-label`s, and micro-interactions.
+- [x] **Step 5.1:** Implement **Zen Mode** (`Z`) that smoothly hides sidebars and chrome, leaving only the timer ring and active task.
+- [x] **Step 5.2:** Add global keyboard shortcuts (`Space` = Start/Pause, `R` = Reset, `M` = Mute audio, `Z` = Zen Mode, `?` = Shortcut Modal).
+- [x] **Step 5.3:** Build an accessible Keyboard Shortcuts modal and refine focus rings, `aria-label`s, and micro-interactions.
 
 ### Phase 6: Static Build, Verification & Deployment
 - [ ] **Step 6.1:** Run `ng build` and verify zero TypeScript/template errors and clean bundle size.
