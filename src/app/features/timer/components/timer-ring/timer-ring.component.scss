@@ -134,6 +134,46 @@
   margin-left: 0.2rem;
 }
 
+.active-task-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stage-accent);
+  flex-shrink: 0;
+}
+
+.pin-label {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.pin-title {
+  color: var(--text-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pin-pomo {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--stage-accent);
+  flex-shrink: 0;
+}
+
 .controls-row {
   display: flex;
   align-items: center;

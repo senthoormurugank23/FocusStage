@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TaskService } from '../../../tasks/services/task.service';
 import { TimerDurations, TimerMode, TimerService } from '../../services/timer.service';
 
 interface ModeTab {
@@ -22,6 +23,7 @@ const MODE_TABS: readonly ModeTab[] = [
 })
 export class TimerRingComponent {
   protected readonly timer = inject(TimerService);
+  protected readonly taskService = inject(TaskService);
   protected readonly modes = MODE_TABS;
   protected readonly settingsOpen = signal(false);
 

@@ -56,6 +56,15 @@
     </div>
   </div>
 
+  @if (taskService.pinnedTask(); as activeTask) {
+    <div class="active-task-pill" aria-label="Pinned active focus task">
+      <span class="pin-dot" aria-hidden="true"></span>
+      <span class="pin-label">Focusing on:</span>
+      <span class="pin-title">{{ activeTask.title }}</span>
+      <span class="pin-pomo">{{ activeTask.completedPomodoros }}/{{ activeTask.estimatedPomodoros }}</span>
+    </div>
+  }
+
   <div class="controls-row">
     <button
       type="button"

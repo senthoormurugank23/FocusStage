@@ -3,13 +3,14 @@ import { HeaderComponent } from './core/components/header/header.component';
 import { ThemeService } from './core/services/theme.service';
 import { SoundMixerComponent } from './features/mixer/components/sound-mixer/sound-mixer.component';
 import { AudioMixerService } from './features/mixer/services/audio-mixer.service';
+import { TaskPanelComponent } from './features/tasks/components/task-panel/task-panel.component';
 import { TimerRingComponent } from './features/timer/components/timer-ring/timer-ring.component';
 import { TimerService } from './features/timer/services/timer.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [HeaderComponent, TimerRingComponent, SoundMixerComponent],
+  imports: [HeaderComponent, TimerRingComponent, SoundMixerComponent, TaskPanelComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

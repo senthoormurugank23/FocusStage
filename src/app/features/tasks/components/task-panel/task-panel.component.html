@@ -1,0 +1,151 @@
+<div class="tasks-panel">
+  <div class="tasks-header">
+    <div class="title-group">
+      <h2>Session Tasks</h2>
+      @if (taskService.activeTasks().length > 0) {
+        <span class="count-badge">{{ taskService.activeTasks().length }}</span>
+      }
+    </div>
+
+    @if (taskService.completedTasks().length > 0) {
+      <button
+        type="button"
+        class="clear-btn"
+        (click)="taskService.clearCompleted()"
+      >
+        Clear done
+      </button>
+    }
+  </div>
+
+  <form class="add-form" (ngSubmit)="submitTask()">
+    <input
+      type="text"
+      name="taskTitle"
+      class="task-input"
+      placeholder="What are you focusing on?"
+      maxlength="80"
+      [(ngModel)]="newTaskTitle"
+      aria-label="New task title"
+    />
+
+    <div class="estimate-stepper" title="Estimated Pomodoros">
+      <button
+        type="button"
+        class="step-btn"
+        (click)="adjustEstimate(-1)"
+        aria-label="Decrease estimated Pomodoros"
+      >
+        &minus;
+      </button>
+      <span class="step-val">{{ newTaskEstimate() }}p</span>
+      <button
+        type="button"
+        class="step-btn"
+        (click)="adjustEstimate(1)"
+        aria-label="Increase estimated Pomodoros"
+      >
+        +
+      </button>
+    </div>
+
+    <button
+      type="submit"
+      class="add-btn"
+      [disabled]="!newTaskTitle.trim()"
+      aria-label="Add task"
+    >
+      +
+    </button>
+  </form>
+
+  @if (taskService.tasks().length === 0) {
+    <p class="empty-state">
+      Add a task above and pin it to track Pomodoros on your focus stage.
+    </p>
+  } @else {
+    <ul class="task-list">
+      @for (task of taskService.activeTasks(); track task.id) {
+        <li class="task-item" [class.pinned]="task.pinned">
+          <button
+            type="button"
+            class="check-btn"
+            (click)="taskService.toggleComplete(task.id)"
+            [attr.aria-label]="'Complete ' + task.title"
+          ></button>
+
+          <div class="task-info">
+            <span class="task-title">{{ task.title }}</span>
+            <span class="task-pomo">
+              {{ task.completedPomodoros }}/{{ task.estimatedPomodoros }}
+            </span>
+          </div>
+
+          <div class="task-actions">
+            <button
+              type="button"
+              class="pin-btn"
+              [class.active]="task.pinned"
+              [attr.aria-pressed]="task.pinned"
+              [attr.aria-label]="task.pinned ? 'Unpin active task' : 'Pin as active task'"
+              title="Pin to timer"
+              (click)="taskService.pinTask(task.id)"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 2.8a1 1 0 0 1 .9.56l1.75 3.55 3.92.57a1 1 0 0 1 .55 1.7l-2.83 2.76.67 3.9a1 1 0 0 1-1.45 1.05L10 15.05l-3.51 1.84a1 1 0 0 1-1.45-1.05l.67-3.9L2.88 9.18a1 1 0 0 1 .55-1.7l3.92-.57 1.75-3.55a1 1 0 0 1 .9-.56Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="del-btn"
+              (click)="taskService.deleteTask(task.id)"
+              [attr.aria-label]="'Delete ' + task.title"
+              title="Delete task"
+            >
+              &times;
+            </button>
+          </div>
+        </li>
+      }
+
+      @for (task of taskService.completedTasks(); track task.id) {
+        <li class="task-item done">
+          <button
+            type="button"
+            class="check-btn checked"
+            (click)="taskService.toggleComplete(task.id)"
+            [attr.aria-label]="'Reopen ' + task.title"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 8.5 6.5 11.5 12.5 5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div class="task-info">
+            <span class="task-title">{{ task.title }}</span>
+            <span class="task-pomo">
+              {{ task.completedPomodoros }}/{{ task.estimatedPomodoros }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="del-btn"
+            (click)="taskService.deleteTask(task.id)"
+            [attr.aria-label]="'Delete ' + task.title"
+            title="Delete task"
+          >
+            &times;
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

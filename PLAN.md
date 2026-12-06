@@ -29,9 +29,9 @@
 - [x] **Step 3.3:** Build `SoundMixerComponent` with per-channel play/pause toggles, individual volume sliders, and a master mute control with smooth gain ramping.
 
 ### Phase 4: Task-Boxed Session Checklist
-- [ ] **Step 4.1:** Create `TaskService` with `localStorage` persistence for session tasks and completed counts.
-- [ ] **Step 4.2:** Build `TaskPanelComponent` to add, complete, reorder/pin, and delete tasks with estimated Pomodoro counts.
-- [ ] **Step 4.3:** Display the currently pinned **"Active Focus Task"** directly beneath the main timer ring and auto-increment completed Pomodoros when a Focus session finishes.
+- [x] **Step 4.1:** Create `TaskService` with `localStorage` persistence for session tasks and completed counts.
+- [x] **Step 4.2:** Build `TaskPanelComponent` to add, complete, reorder/pin, and delete tasks with estimated Pomodoro counts.
+- [x] **Step 4.3:** Display the currently pinned **"Active Focus Task"** directly beneath the main timer ring and auto-increment completed Pomodoros when a Focus session finishes.
 
 ### Phase 5: Zen Mode, Keyboard Shortcuts & UI/UX Polish
 - [ ] **Step 5.1:** Implement **Zen Mode** (`Z`) that smoothly hides sidebars and chrome, leaving only the timer ring and active task.
