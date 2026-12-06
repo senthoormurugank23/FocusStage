@@ -1,0 +1,78 @@
+<div class="studio-backdrop" [class.zen-mode]="themeService.zenMode()">
+  <app-header />
+
+  <main class="studio-shell" [class.zen-layout]="themeService.zenMode()">
+    <section class="studio-card stage-panel" aria-label="Focus Timer Stage">
+      <app-timer-ring />
+    </section>
+
+    @if (!themeService.zenMode()) {
+      <aside class="side-rail" aria-label="Ambient Audio and Session Tasks">
+        <section class="studio-card rail-card">
+          <app-sound-mixer />
+        </section>
+
+        <section class="studio-card rail-card">
+          <div class="rail-header">
+            <h2>Session Tasks</h2>
+            <span class="rail-tag">Phase 4</span>
+          </div>
+          <p class="rail-copy">
+            Task-boxed checklist with Pomodoro estimates, active task pinning, and localStorage persistence.
+          </p>
+        </section>
+      </aside>
+    }
+  </main>
+
+  @if (themeService.shortcutsOpen()) {
+    <div
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shortcuts-title"
+      (click)="themeService.closeShortcuts()"
+    >
+      <div class="studio-card modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+          <button
+            type="button"
+            class="close-btn"
+            aria-label="Close shortcuts"
+            (click)="themeService.closeShortcuts()"
+          >
+            &times;
+          </button>
+        </div>
+
+        <ul class="shortcut-list">
+          <li>
+            <span>Toggle Zen Mode</span>
+            <kbd>Z</kbd>
+          </li>
+          <li>
+            <span>Open / Close Shortcuts</span>
+            <kbd>?</kbd>
+          </li>
+          <li>
+            <span>Close Modal / Exit Zen</span>
+            <kbd>Esc</kbd>
+          </li>
+          <li>
+            <span>Start / Pause Timer</span>
+            <kbd>Space</kbd>
+          </li>
+          <li>
+            <span>Reset Timer</span>
+            <kbd>R</kbd>
+          </li>
+          <li>
+            <span>Mute Ambient Audio</span>
+            <kbd>M</kbd>
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>

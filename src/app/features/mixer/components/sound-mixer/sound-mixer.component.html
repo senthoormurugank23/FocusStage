@@ -1,0 +1,88 @@
+<div class="mixer-panel">
+  <div class="mixer-header">
+    <div class="title-group">
+      <h2>Ambient Mixer</h2>
+      @if (mixer.activeCount() > 0) {
+        <span class="active-badge">{{ mixer.activeCount() }} playing</span>
+      }
+    </div>
+
+    <div class="header-controls">
+      @if (mixer.activeCount() > 0) {
+        <button
+          type="button"
+          class="stop-btn"
+          (click)="mixer.stopAll()"
+          title="Stop all channels"
+        >
+          Stop
+        </button>
+      }
+
+      <button
+        type="button"
+        class="mute-btn"
+        [class.muted]="mixer.isMuted()"
+        [attr.aria-pressed]="mixer.isMuted()"
+        (click)="mixer.toggleMute()"
+        title="Toggle Master Mute (M)"
+      >
+        @if (mixer.isMuted()) {
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 8h3l4-3.5v11l-4-3.5h-3V8Zm10 0.5 3 3m0-3-3 3"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Muted</span>
+        } @else {
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 8h3l4-3.5v11l-4-3.5h-3V8Zm9.8-.4a4 4 0 0 1 0 4.8m2-6.8a6.8 6.8 0 0 1 0 8.8"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>M</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="channel-list" [class.all-muted]="mixer.isMuted()">
+    @for (channel of mixer.channels(); track channel.id) {
+      <div class="channel-row" [class.active]="channel.active">
+        <button
+          type="button"
+          class="channel-toggle"
+          [attr.aria-pressed]="channel.active"
+          [attr.aria-label]="'Toggle ' + channel.label"
+          (click)="mixer.toggleChannel(channel.id)"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="channel-body">
+          <div class="channel-meta">
+            <span class="channel-name">{{ channel.label }}</span>
+            <span class="channel-vol">{{ volumePercent(channel.volume) }}%</span>
+          </div>
+
+          <input
+            type="range"
+            min="0"
+            max="100"
+            [value]="volumePercent(channel.volume)"
+            [attr.aria-label]="channel.label + ' volume'"
+            (input)="onVolumeInput(channel.id, $event)"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

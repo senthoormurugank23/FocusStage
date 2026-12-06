@@ -1,0 +1,197 @@
+<div class="timer-stage" [class.break-mode]="timer.isBreak()" [class.running]="timer.isRunning()">
+  <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+    @for (tab of modes; track tab.id) {
+      <button
+        type="button"
+        role="tab"
+        class="mode-tab"
+        [class.active]="timer.mode() === tab.id"
+        [attr.aria-selected]="timer.mode() === tab.id"
+        (click)="timer.setMode(tab.id)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div class="ring-wrapper">
+    <svg class="progress-ring" viewBox="0 0 280 280" aria-hidden="true">
+      <circle
+        class="ring-track"
+        cx="140"
+        cy="140"
+        [attr.r]="ringRadius"
+        fill="none"
+        stroke-width="8"
+      />
+      <circle
+        class="ring-progress"
+        cx="140"
+        cy="140"
+        [attr.r]="ringRadius"
+        fill="none"
+        stroke-width="8"
+        stroke-linecap="round"
+        [style.stroke-dasharray]="circumference"
+        [style.stroke-dashoffset]="strokeDashoffset()"
+      />
+    </svg>
+
+    <div class="ring-readout">
+      <span class="time-display" aria-live="off">{{ timer.formattedTime() }}</span>
+      <span class="mode-caption">{{ timer.modeLabel() }}</span>
+
+      <div
+        class="cycle-dots"
+        [attr.aria-label]="timer.completedPomodoros() + ' Pomodoros completed'"
+        title="Pomodoros completed in current 4-session cycle"
+      >
+        @for (filled of cycleDots(); track $index) {
+          <span class="dot" [class.filled]="filled"></span>
+        }
+        @if (timer.completedPomodoros() > 0) {
+          <span class="cycle-count">#{{ timer.completedPomodoros() }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <button
+      type="button"
+      class="tool-btn"
+      (click)="timer.reset()"
+      aria-label="Reset timer"
+      title="Reset timer (R)"
+    >
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          d="M4.5 8.5A6 6 0 1 1 6 14.2M4.5 4.5v4h4"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="primary-btn"
+      (click)="timer.toggle()"
+      [attr.aria-label]="timer.isRunning() ? 'Pause timer' : 'Start timer'"
+    >
+      @if (timer.isRunning()) {
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <rect x="5" y="4" width="3.5" height="12" rx="1" />
+          <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+        </svg>
+        <span>Pause</span>
+      } @else {
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.2 4.3a1 1 0 0 1 1.52-.85l8.4 5.2a1 1 0 0 1 0 1.7l-8.4 5.2A1 1 0 0 1 6.2 14.7V4.3Z" />
+        </svg>
+        <span>Start</span>
+      }
+      <kbd class="btn-kbd">Space</kbd>
+    </button>
+
+    <button
+      type="button"
+      class="tool-btn"
+      (click)="timer.skipToNext()"
+      aria-label="Skip to next session"
+      title="Skip to next session"
+    >
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M4.5 5.2a.9.9 0 0 1 1.38-.76l6.7 4.3a.9.9 0 0 1 0 1.52l-6.7 4.3A.9.9 0 0 1 4.5 13.8V5.2ZM14 4.75a.75.75 0 0 1 1.5 0v9.5a.75.75 0 0 1-1.5 0v-9.5Z" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="utility-row">
+    <button
+      type="button"
+      class="utility-pill"
+      [class.active]="timer.notificationsEnabled()"
+      (click)="timer.toggleNotifications()"
+      [attr.aria-pressed]="timer.notificationsEnabled()"
+    >
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          d="M10 3.5a4.5 4.5 0 0 0-4.5 4.5v2.7c0 .7-.26 1.37-.73 1.88L3.8 13.6a.6.6 0 0 0 .44 1h11.52a.6.6 0 0 0 .44-1l-.97-1.02a2.75 2.75 0 0 1-.73-1.88V8A4.5 4.5 0 0 0 10 3.5ZM8.5 15.8a1.5 1.5 0 0 0 3 0"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>{{ timer.notificationsEnabled() ? 'Alerts On' : 'Alerts Off' }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="utility-pill"
+      [class.active]="settingsOpen()"
+      [attr.aria-expanded]="settingsOpen()"
+      (click)="toggleSettings()"
+    >
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+        <path
+          d="M16.2 10c0-.4-.04-.8-.12-1.18l1.48-1.15-1.4-2.42-1.76.56a5.8 5.8 0 0 0-2.04-1.18L12 2.8H9.2l-.36 1.83a5.8 5.8 0 0 0-2.04 1.18l-1.76-.56-1.4 2.42 1.48 1.15a5.9 5.9 0 0 0 0 2.36l-1.48 1.15 1.4 2.42 1.76-.56a5.8 5.8 0 0 0 2.04 1.18l.36 1.83H12l.36-1.83a5.8 5.8 0 0 0 2.04-1.18l1.76.56 1.4-2.42-1.48-1.15c.08-.38.12-.78.12-1.18Z"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span>Durations</span>
+    </button>
+  </div>
+
+  @if (settingsOpen()) {
+    <form class="settings-drawer" (ngSubmit)="saveSettings()">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Focus (min)</span>
+          <input
+            type="number"
+            name="focus"
+            min="1"
+            max="120"
+            [(ngModel)]="draftDurations.focus"
+          />
+        </label>
+        <label class="field">
+          <span>Short Break</span>
+          <input
+            type="number"
+            name="shortBreak"
+            min="1"
+            max="120"
+            [(ngModel)]="draftDurations.shortBreak"
+          />
+        </label>
+        <label class="field">
+          <span>Long Break</span>
+          <input
+            type="number"
+            name="longBreak"
+            min="1"
+            max="120"
+            [(ngModel)]="draftDurations.longBreak"
+          />
+        </label>
+      </div>
+
+      <div class="settings-actions">
+        <button type="button" class="text-btn" (click)="resetDefaults()">Reset defaults</button>
+        <button type="submit" class="save-btn">Apply</button>
+      </div>
+    </form>
+  }
+</div>
