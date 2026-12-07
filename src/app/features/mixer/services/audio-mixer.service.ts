@@ -72,7 +72,7 @@ export class AudioMixerService implements OnDestroy {
 
     const graph = this.activeGraphs.get(id);
     if (graph && this.ctx) {
-      graph.gain.gain.setTargetAtTime(clamped * 0.45, this.ctx.currentTime, 0.04);
+      graph.gain.gain.setTargetAtTime(this.scaledGain(clamped), this.ctx.currentTime, 0.05);
     }
   }
 
@@ -129,7 +129,7 @@ export class AudioMixerService implements OnDestroy {
 
     const channelGain = ctx.createGain();
     channelGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    channelGain.gain.setTargetAtTime(volume * 0.45, ctx.currentTime, 0.06);
+    channelGain.gain.setTargetAtTime(this.scaledGain(volume), ctx.currentTime, 0.08);
     channelGain.connect(this.masterGain);
 
     let stopFn: () => void;
@@ -170,6 +170,11 @@ export class AudioMixerService implements OnDestroy {
     }, 180);
   }
 
+  private scaledGain(volume: number): number {
+    // Gentle exponential-like curve so mid-slider levels stay soft and non-fatiguing
+    return Math.pow(volume, 1.4) * 0.18;
+  }
+
   private buildBrownNoise(ctx: AudioContext, destination: AudioNode): () => void {
     const buffer = this.createNoiseBuffer(ctx, 4, 'brown');
     const source = ctx.createBufferSource();
@@ -178,7 +183,8 @@ export class AudioMixerService implements OnDestroy {
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 380;
+    filter.frequency.value = 220;
+    filter.Q.value = 0.5;
 
     source.connect(filter);
     filter.connect(destination);
@@ -192,29 +198,34 @@ export class AudioMixerService implements OnDestroy {
   }
 
   private buildRain(ctx: AudioContext, destination: AudioNode): () => void {
-    const buffer = this.createNoiseBuffer(ctx, 4, 'pink');
+    const buffer = this.createNoiseBuffer(ctx, 5, 'pink');
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
 
     const highpass = ctx.createBiquadFilter();
     highpass.type = 'highpass';
-    highpass.frequency.value = 450;
+    highpass.frequency.value = 180;
 
     const lowpass = ctx.createBiquadFilter();
     lowpass.type = 'lowpass';
-    lowpass.frequency.value = 1800;
+    lowpass.frequency.value = 880;
+    lowpass.Q.value = 0.4;
+
+    const trimGain = ctx.createGain();
+    trimGain.gain.value = 0.55;
 
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.14;
-    lfoGain.gain.value = 320;
+    lfo.frequency.value = 0.1;
+    lfoGain.gain.value = 120;
     lfo.connect(lfoGain);
     lfoGain.connect(lowpass.frequency);
 
     source.connect(highpass);
     highpass.connect(lowpass);
-    lowpass.connect(destination);
+    lowpass.connect(trimGain);
+    trimGain.connect(destination);
 
     source.start();
     lfo.start();
@@ -225,6 +236,7 @@ export class AudioMixerService implements OnDestroy {
       source.disconnect();
       highpass.disconnect();
       lowpass.disconnect();
+      trimGain.disconnect();
       lfo.disconnect();
       lfoGain.disconnect();
     };
@@ -238,16 +250,16 @@ export class AudioMixerService implements OnDestroy {
 
     const bandpass = ctx.createBiquadFilter();
     bandpass.type = 'bandpass';
-    bandpass.frequency.value = 340;
-    bandpass.Q.value = 0.75;
+    bandpass.frequency.value = 260;
+    bandpass.Q.value = 0.6;
 
     const modGain = ctx.createGain();
-    modGain.gain.value = 0.85;
+    modGain.gain.value = 0.7;
 
     const lfo = ctx.createOscillator();
     const lfoDepth = ctx.createGain();
-    lfo.frequency.value = 0.22;
-    lfoDepth.gain.value = 0.18;
+    lfo.frequency.value = 0.12;
+    lfoDepth.gain.value = 0.08;
     lfo.connect(lfoDepth);
     lfoDepth.connect(modGain.gain);
 
@@ -270,19 +282,19 @@ export class AudioMixerService implements OnDestroy {
   }
 
   private buildLoFiDrone(ctx: AudioContext, destination: AudioNode): () => void {
-    const freqs = [110, 164.81, 220]; // A2, E3, A3 warm fifth chord
+    const freqs = [130.81, 196.0, 261.63]; // C3, G3, C4 soft pure-sine pad
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 460;
+    filter.frequency.value = 320;
 
     const padGain = ctx.createGain();
-    padGain.gain.value = 0.35;
+    padGain.gain.value = 0.18;
 
     const oscs = freqs.map((freq, index) => {
       const osc = ctx.createOscillator();
-      osc.type = index === 1 ? 'triangle' : 'sine';
+      osc.type = 'sine';
       osc.frequency.value = freq;
-      osc.detune.value = (index - 1) * 4;
+      osc.detune.value = (index - 1) * 2.5;
       osc.connect(filter);
       osc.start();
       return osc;
@@ -290,8 +302,8 @@ export class AudioMixerService implements OnDestroy {
 
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.09;
-    lfoGain.gain.value = 110;
+    lfo.frequency.value = 0.06;
+    lfoGain.gain.value = 60;
     lfo.connect(lfoGain);
     lfoGain.connect(filter.frequency);
     lfo.start();
